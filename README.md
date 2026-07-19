@@ -120,11 +120,13 @@ The platform uses YAML-based configuration with environment-specific settings:
 
 ## ðŸ“š Documentation
 
+- [One Pager](docs/architecture/ONE_PAGER.md)
 - [Architecture Guide](docs/architecture/README.md)
 - [Agent Guide](docs/agents/README.md)
 - [Workflow Guide](docs/workflows/README.md)
 - [API Documentation](docs/api/README.md)
 - [Deployment Guide](docs/deployment/README.md)
+- [Guardrails Guide](src/platform_etl/guardrails/README.md)
 
 ## ðŸ§ª Testing
 

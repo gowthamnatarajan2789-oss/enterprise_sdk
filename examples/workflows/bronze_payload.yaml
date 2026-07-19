@@ -1,0 +1,8 @@
+pipeline_name: orders_ingest
+source_type: adls
+source_path: abfss://raw@storage.dfs.core.windows.net/orders/
+target_table: bronze.orders
+load_type: batch
+schema_mode: infer
+checkpoint_path: abfss://checkpoints@storage.dfs.core.windows.net/orders_ingest/
+approved: false

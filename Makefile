@@ -1,4 +1,4 @@
-.PHONY: help install dev test lint format clean docker-build docker-up docker-down docs
+.PHONY: help install dev test lint format clean docker-build docker-up docker-down docs workflow-run
 
 help:
 	@echo "Enterprise ADK Platform - Available Commands"
@@ -15,6 +15,7 @@ help:
 	@echo "make docker-up       - Start Docker containers"
 	@echo "make docker-down     - Stop Docker containers"
 	@echo "make docs            - Generate documentation"
+	@echo "make workflow-run    - Run profile-driven workflow (set PROFILE, TENANT, PAYLOAD)"
 
 install:
 	poetry install
@@ -63,6 +64,13 @@ docker-logs:
 
 docs:
 	cd docs && make html
+
+workflow-run:
+	@if [ -z "$(PROFILE)" ] || [ -z "$(PAYLOAD)" ]; then \
+		echo "Usage: make workflow-run PROFILE=<profile> PAYLOAD=<payload.yaml> [TENANT=<tenant>]"; \
+		exit 1; \
+	fi
+	poetry run python scripts/run_workflow.py --profile "$(PROFILE)" --tenant "$(TENANT)" --payload "$(PAYLOAD)"
 
 requirements:
 	poetry export -f requirements.txt --output requirements.txt --without-hashes

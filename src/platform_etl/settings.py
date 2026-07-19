@@ -75,6 +75,11 @@ class Settings(BaseSettings):
     enable_cache: bool = True
     enable_monitoring: bool = True
     enable_telemetry: bool = True
+
+    # Workflow Profiles
+    workflow_profile: str = "dev-default"
+    workflow_profile_file: str = "configs/workflow_profiles.yaml"
+    workflow_tenant: str = "default"
     
     class Config:
         env_file = ".env"
