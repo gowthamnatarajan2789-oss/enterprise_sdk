@@ -1,0 +1,44 @@
+# Development Configuration
+environment: development
+debug: true
+log_level: DEBUG
+
+# Database
+database:
+  url: "postgresql://adk_user:adk_password@localhost:5432/adk_platform"
+  echo: true
+  pool_size: 5
+  max_overflow: 10
+
+# Redis
+redis:
+  url: "redis://localhost:6379/0"
+  decode_responses: true
+
+# LLM
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.7
+  max_tokens: 4096
+
+# Agents
+agents:
+  timeout: 300
+  max_retries: 3
+  enable_streaming: true
+
+# Workflows
+workflows:
+  max_parallel_tasks: 10
+  task_timeout: 600
+
+# Observability
+observability:
+  jaeger:
+    enabled: true
+    agent_host: localhost
+    agent_port: 6831
+  prometheus:
+    enabled: true
+    port: 8001

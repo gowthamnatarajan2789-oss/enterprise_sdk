@@ -1,0 +1,44 @@
+# Staging Configuration
+environment: staging
+debug: false
+log_level: INFO
+
+# Database
+database:
+  url: "${DATABASE_URL}"
+  echo: false
+  pool_size: 10
+  max_overflow: 20
+
+# Redis
+redis:
+  url: "${REDIS_URL}"
+  decode_responses: true
+
+# LLM
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.5
+  max_tokens: 4096
+
+# Agents
+agents:
+  timeout: 300
+  max_retries: 2
+  enable_streaming: true
+
+# Workflows
+workflows:
+  max_parallel_tasks: 20
+  task_timeout: 600
+
+# Observability
+observability:
+  jaeger:
+    enabled: true
+    agent_host: jaeger.staging.svc.cluster.local
+    agent_port: 6831
+  prometheus:
+    enabled: true
+    port: 8001

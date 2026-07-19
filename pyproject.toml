@@ -1,0 +1,136 @@
+﻿[tool.poetry]
+name = "enterprise_sdk"
+version = "0.1.0"
+description = "Enterprise Agent Development Kit Platform for intelligent data workflows and automation"
+authors = ["Your Team <your.email@company.com>"]
+license = "MIT"
+readme = "README.md"
+packages = [{include = "platform_etl", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+fastapi = "^0.104.0"
+uvicorn = "^0.24.0"
+sqlalchemy = "^2.0"
+python-dotenv = "^1.0.0"
+pyyaml = "^6.0"
+requests = "^2.31.0"
+httpx = "^0.25.0"
+tenacity = "^8.2.0"
+openai = "^1.3.0"
+google-generativeai = "^0.3.0"
+anthropic = "^0.7.0"
+azure-identity = "^1.14.0"
+azure-keyvault-secrets = "^4.4.0"
+databricks-sql-connector = "^2.7.0"
+snowflake-connector-python = "^3.4.0"
+pyspark = "^3.5.0"
+pandas = "^2.1.0"
+numpy = "^1.26.0"
+sqlparse = "^0.4.4"
+langchain = "^0.1.0"
+langchain-community = "^0.0.10"
+redis = "^5.0.0"
+pymongo = "^4.6.0"
+psycopg2-binary = "^2.9.0"
+confluent-kafka = "^2.3.0"
+boto3 = "^1.28.0"
+azure-storage-blob = "^12.17.0"
+google-cloud-storage = "^2.14.0"
+google-cloud-bigquery = "^3.13.0"
+structlog = "^23.2.0"
+python-json-logger = "^2.0.7"
+prometheus-client = "^0.19.0"
+opentelemetry-api = "^1.20.0"
+opentelemetry-sdk = "^1.20.0"
+opentelemetry-exporter-jaeger = "^1.20.0"
+cryptography = "^41.0.0"
+pyjwt = "^2.8.0"
+passlib = "^1.7.4"
+python-multipart = "^0.0.6"
+aiofiles = "^23.2.0"
+alembic = "^1.13.0"
+psycopg2 = "^2.9.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-asyncio = "^0.21.0"
+pytest-mock = "^3.12.0"
+black = "^23.12.0"
+isort = "^5.13.0"
+flake8 = "^6.1.0"
+pylint = "^3.0.0"
+mypy = "^1.7.0"
+pre-commit = "^3.5.0"
+sphinx = "^7.2.0"
+sphinx-rtd-theme = "^2.0.0"
+ipython = "^8.17.0"
+jupyter = "^1.0.0"
+jupyterlab = "^4.0.0"
+faker = "^20.1.0"
+factory-boy = "^3.3.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-v --strict-markers --tb=short"
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "system: System tests",
+    "performance: Performance tests",
+    "slow: Slow running tests"
+]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_mode = 3
+include_trailing_comma = true
+skip_gitignore = true
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pylint.messages_control]
+disable = [
+    "C0103",
+    "C0114",
+    "C0115",
+    "C0116",
+    "R0913",
+    "R0914",
+]
+
+

@@ -1,0 +1,41 @@
+# Test Configuration
+environment: test
+debug: false
+log_level: INFO
+
+# Database
+database:
+  url: "postgresql://adk_user:adk_password@localhost:5432/adk_platform_test"
+  echo: false
+  pool_size: 2
+  max_overflow: 5
+
+# Redis
+redis:
+  url: "redis://localhost:6379/1"
+  decode_responses: true
+
+# LLM
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.0
+  max_tokens: 2048
+
+# Agents
+agents:
+  timeout: 60
+  max_retries: 1
+  enable_streaming: false
+
+# Workflows
+workflows:
+  max_parallel_tasks: 5
+  task_timeout: 120
+
+# Observability
+observability:
+  jaeger:
+    enabled: false
+  prometheus:
+    enabled: false

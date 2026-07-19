@@ -1,0 +1,44 @@
+# Production Configuration
+environment: production
+debug: false
+log_level: WARNING
+
+# Database
+database:
+  url: "${DATABASE_URL}"
+  echo: false
+  pool_size: 20
+  max_overflow: 30
+
+# Redis
+redis:
+  url: "${REDIS_URL}"
+  decode_responses: true
+
+# LLM
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.3
+  max_tokens: 4096
+
+# Agents
+agents:
+  timeout: 300
+  max_retries: 3
+  enable_streaming: true
+
+# Workflows
+workflows:
+  max_parallel_tasks: 50
+  task_timeout: 900
+
+# Observability
+observability:
+  jaeger:
+    enabled: true
+    agent_host: jaeger.production.svc.cluster.local
+    agent_port: 6831
+  prometheus:
+    enabled: true
+    port: 8001
