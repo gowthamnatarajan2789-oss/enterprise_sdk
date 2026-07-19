@@ -1,0 +1,14 @@
+name: step3-github-pr
+version: 1
+allowed_actions:
+  - create_branch
+  - write_yaml_file
+  - commit_changes
+  - open_pull_request
+blocked_actions:
+  - commit_without_yaml_validation
+  - overwrite_branch_without_review
+failure_mode: hard_stop
+notes:
+  - The PR must remain traceable to the Jira issue key.
+  - Do not open a PR if the YAML artifact is missing or invalid.

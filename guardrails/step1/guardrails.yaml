@@ -1,0 +1,13 @@
+name: step1-jira-init
+version: 1
+allowed_actions:
+  - create_jira_issue
+  - persist_issue_key
+  - send_status_email
+blocked_actions:
+  - duplicate_issue_creation_without_check
+  - secret_exposure_in_documentation
+failure_mode: hard_stop
+notes:
+  - Authentication failures must stop the workflow.
+  - The issue key must be persisted before the next step can begin.

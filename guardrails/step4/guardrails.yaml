@@ -1,0 +1,14 @@
+name: step4-jira-closeout
+version: 1
+allowed_actions:
+  - read_transition_options
+  - execute_done_transition
+  - send_final_notification
+  - cleanup_state
+blocked_actions:
+  - close_without_issue_key
+  - force_invalid_transition
+failure_mode: hard_stop
+notes:
+  - Verify the issue key and PR URL before closing the Jira task.
+  - Transition failures must surface as workflow errors.
