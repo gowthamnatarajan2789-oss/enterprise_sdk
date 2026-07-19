@@ -1,0 +1,24 @@
+cluster_name: data-eng-prod-01
+spark_version: 14.3.x-scala2.12
+node_type_id: Standard_D4ds_v5
+driver_node_type_id: Standard_D4ds_v5
+autoscale:
+  min_workers: 2
+  max_workers: 8
+spark_conf:
+  spark.sql.adaptive.enabled: 'true'
+  spark.sql.adaptive.coalescePartitions.enabled: 'true'
+  spark.databricks.delta.optimizeWrite.enabled: 'true'
+  spark.databricks.photon.enabled: 'true'
+custom_tags:
+  team: data-eng
+  cost_center: CC-5678
+  environment: production
+  created_by: enterprise-sdk-automation
+  created_at: '2026-07-19T11:59:26.492131'
+azure_attributes:
+  availability: ON_DEMAND_AZURE
+  first_on_demand: 1
+enable_elastic_disk: true
+runtime_engine: PHOTON
+data_security_mode: USER_ISOLATION
