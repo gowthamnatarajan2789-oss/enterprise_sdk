@@ -1,0 +1,15 @@
+name: step2-databricks-llm
+version: 1
+allowed_actions:
+  - load_prompt_template
+  - call_databricks_endpoint
+  - normalize_model_output
+  - validate_yaml
+  - persist_generated_yaml
+blocked_actions:
+  - log_bearer_tokens
+  - accept_non_yaml_content
+failure_mode: hard_stop
+notes:
+  - The output artifact must be parseable YAML.
+  - Markdown fences may be stripped, but the content must remain valid.
